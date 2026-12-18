@@ -1,5 +1,7 @@
 # Pairwise
 
+**[Open Pairwise in your browser](https://ayzonsmoke.github.io/Pairwise/)** · [Download for offline use](https://github.com/ayzonsmoke/Pairwise/releases/download/v1.0.0/Pairwise.html)
+
 I struggled with this topic for AQA A level Chemistry that is the reason I made this
 
 Pairwise is an interactive revision tool for molecular shapes, lone pairs and bond angles. Open **index.html** in any modern browser. It runs offline with no build step or account.
