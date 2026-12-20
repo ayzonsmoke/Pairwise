@@ -124,6 +124,21 @@ const { chromium } = require("playwright-core"),
     await p.screenshot({ path: ".test-pairbuilt.png" });
     await click("#check");
     await p.waitForSelector(".good");
+    await click(".guide-link");
+    for (const width of [1360, 800, 375, 320]) {
+      await p.setViewportSize({width, height: 850});
+      for (let theme=0; theme<2; theme++) {
+        await p.locator(".guide-intro img").evaluate(img=>img.decode());
+        assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth));
+        assert(await p.locator(".guide-intro img").evaluate(img=>img.naturalWidth>0 && Math.abs(img.clientWidth - 3*img.clientHeight)<3));
+        if (width===1360 || width===375)
+          await p.screenshot({path: ".test-banner-"+width+"-"+theme+".png",clip:{x:0,y:0,width,height:450}});
+        await click("#theme");
+      }
+    }
+    await p.setViewportSize({width:1360,height:900});
+    await click("nav button");
+    assert.equal(await p.locator(".guide-link").count(),1);
     await click("#check");
     await click(".hint");
     await click("summary");

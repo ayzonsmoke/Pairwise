@@ -1,6 +1,37 @@
 * {
   box-sizing: border-box;
 }
+.guide-intro, .guide-link {
+  display: grid;
+  grid-template-columns: 1fr min(50%, 540px);
+  align-items: center;
+  gap: 32px;
+  margin: 28px 0;
+}
+.guide-intro .intro { margin: 0; }
+.pairwise-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px #0c225c16;
+}
+.guide-link {
+  width: 100%;
+  grid-template-columns: min(50%, 540px) 1fr;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface, white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.guide-link span { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 16px; }
+.guide-link .pairwise-art { border-radius: 0; }
+@media(max-width:760px){
+  .guide-intro, .guide-link {grid-template-columns:1fr; gap:16px; margin:20px 0;}
+  .guide-link {gap:0;}
+  .pairwise-art {border-radius:12px;}
+}
 :root {
   --blue: #305cf4;
   --ink: #14223e;

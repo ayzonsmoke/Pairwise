@@ -275,6 +275,13 @@ function hint() {
     `<h2>Working out ${m.f}</h2><p>${m.a} has ${val} outer electrons. ${m.double ? "Use the double-bond model. Each double bond uses two electrons from the centre but counts as one direction." : "Allow one electron per single bond. Add electrons for a negative charge or subtract for a positive charge."}</p><p>Lone pairs = (${val}${charge} − ${m.bp * (m.double ? 2 : 1)}) ÷ 2</p><p>${m.row === 5 ? "Keep the lone pairs on the other side of the centre from the two bonds." : m.n === 5 ? "Put lone pairs around the equator first." : m.n === 6 ? "Keep two lone pairs opposite each other." : "Name the shape using just the atoms. Lone pairs can squeeze the bonds closer together."}</p><details><summary>Show worked answer</summary>${diagram(m, m.solution)}<p>${reason(m)}</p></details>`,
   );
 }
+function artwork() {
+  return `<img class="pairwise-art" src="pairwise-900.webp"
+    srcset="pairwise-900.webp 900w, pairwise-1800.webp 1800w"
+    sizes="(max-width: 760px) 92vw, (max-width: 1150px) 46vw, 540px"
+    width="900" height="300" decoding="async"
+    alt="Pairwise molecular shapes. Ammonia with three bonds and a lone pair shown in violet.">`;
+}
 function success() {
   draw();
   $("#feedback").innerHTML =
@@ -284,6 +291,10 @@ function success() {
     .querySelectorAll(".step button,select,.palette button,.actions button")
     .forEach((b) => (b.disabled = true));
   $("#tip").textContent = "Drawing complete";
+  if (!$(".guide-link")) main.insertAdjacentHTML("beforeend",
+    `<button class="guide-link" onclick="nav('Shape guide');window.scrollTo(0,0)">
+      ${artwork()}<span>Explore all 15 arrangements ${icon("next")}</span>
+    </button>`);
 }
 function check() {
   if (won) return nextMol();
@@ -319,10 +330,11 @@ function explore(db = 0, dl = 0) {
 }
 function guide() {
   main.innerHTML =
+    '<div class="guide-intro">' +
     heading(
       "Shape guide",
       "Count directions around the central atom. A multiple bond counts as one direction.",
-    ) +
+    ) + artwork() + '</div>' +
     `
 <section class="notes" id="explore"></section><section class="notes"><b>Repulsion</b> Lone–lone &gt; lone–bonding &gt; bonding–bonding. Lone pairs compress adjacent bond angles. Name the shape using the atoms alone.<br><b>Drawing</b> A wedge points towards you, a dash points away and a line lies in the page. Purple dots are lone pairs. See-saw is also called sawhorse. Angles below are idealised or approximate values for the examples. Opposite bonds can also be 180°.</section>
 ${families

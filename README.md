@@ -1,5 +1,7 @@
 # Pairwise
 
+[![Open Pairwise in your browser — a molecular model of ammonia with its lone pair](./pairwise-1800.webp)](https://ayzonsmoke.github.io/Pairwise/)
+
 **[Open Pairwise in your browser](https://ayzonsmoke.github.io/Pairwise/)** · [Download for offline use](https://github.com/ayzonsmoke/Pairwise/releases/download/v1.0.0/Pairwise.html)
 
 I struggled with this topic for AQA A level Chemistry that is the reason I made this
@@ -28,4 +30,4 @@ Based on [AQA A-level Chemistry 7405, section 3.1.3.5](https://www.aqa.org.uk/su
 
 ## Development
 
-Publish this directory as a static site using GitHub Pages. Keep index.html, all five JavaScript files and style.css together. To run the optional browser checks with Chrome installed, install playwright-core locally and run `node test.cjs`.
+GitHub Pages serves the root of the main branch. Keep index.html, all five JavaScript files, style.css, the periodic table and both WebP banners together. To run the optional browser checks with Chrome installed, install playwright-core locally and run `node test.cjs`.
