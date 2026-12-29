@@ -247,6 +247,13 @@ function reason(x) {
             : " The bonding regions spread as far apart as possible.";
   return `${x.bp} bonding regions + ${x.lp} lone pairs give a ${families[x.n]} electron arrangement.${extra} Counting only atoms gives ${x.shape.toLowerCase()} (${x.angle}).`;
 }
+function sixRegionHint(pairs) {
+  if (pairs === 0) return "Use all six directions for bonds. There are no lone pairs on the centre.";
+  if (pairs === 1) return "Place one lone pair opposite the apical bond, above or below the square base.";
+  if (pairs === 3) return "Place two lone pairs opposite each other and a third perpendicular to them.";
+  if (pairs === 4) return "Put four lone pairs in a square plane with the bonds opposite each other.";
+  return "Keep two lone pairs opposite each other.";
+}
 function hint() {
   const val = {
     Be: 2,
@@ -272,7 +279,7 @@ function hint() {
         ? " + 1"
         : "";
   popup(
-    `<h2>Working out ${m.f}</h2><p>${m.a} has ${val} outer electrons. ${m.double ? "Use the double-bond model. Each double bond uses two electrons from the centre but counts as one direction." : "Allow one electron per single bond. Add electrons for a negative charge or subtract for a positive charge."}</p><p>Lone pairs = (${val}${charge} − ${m.bp * (m.double ? 2 : 1)}) ÷ 2</p><p>${m.row === 5 ? "Keep the lone pairs on the other side of the centre from the two bonds." : m.n === 5 ? "Put lone pairs around the equator first." : m.n === 6 ? "Keep two lone pairs opposite each other." : "Name the shape using just the atoms. Lone pairs can squeeze the bonds closer together."}</p><details><summary>Show worked answer</summary>${diagram(m, m.solution)}<p>${reason(m)}</p></details>`,
+    `<h2>Working out ${m.f}</h2><p>${m.a} has ${val} outer electrons. ${m.double ? "Use the double-bond model. Each double bond uses two electrons from the centre but counts as one direction." : "Allow one electron per single bond. Add electrons for a negative charge or subtract for a positive charge."}</p><p>Lone pairs = (${val}${charge} − ${m.bp * (m.double ? 2 : 1)}) ÷ 2</p><p>${m.row === 5 ? "Keep the lone pairs on the other side of the centre from the two bonds." : m.n === 5 ? "Put lone pairs around the equator first." : m.n === 6 ? sixRegionHint(m.lp) : "Name the shape using just the atoms. Lone pairs can squeeze the bonds closer together."}</p><details><summary>Show worked answer</summary>${diagram(m, m.solution)}<p>${reason(m)}</p></details>`,
   );
 }
 function artwork() {

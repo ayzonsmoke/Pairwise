@@ -140,6 +140,12 @@ const { chromium } = require("playwright-core"),
     await click("nav button");
     assert.equal(await p.locator(".guide-link").count(),1);
     await click("#check");
+    const hints = await p.evaluate(() =>
+      bank.filter((item) => item.n === 6).map((item) => [item.bp, sixRegionHint(item.lp)]),
+    );
+    assert.deepEqual([...new Set(hints.map(([bonds]) => bonds))].sort(), [2, 3, 4, 5, 6]);
+    for (const [bonds, text] of hints)
+      assert.match(text, { 2: /four lone pairs/, 3: /a third perpendicular/, 4: /two lone pairs opposite/, 5: /opposite the apical bond/, 6: /six directions for bonds/ }[bonds]);
     await click(".hint");
     await click("summary");
     await click(".close");
